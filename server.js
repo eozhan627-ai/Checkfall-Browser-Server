@@ -36,14 +36,19 @@ app.get("/votes", (req, res) => {
 app.post("/vote", (req, res) => {
     const { option } = req.body;
 
+    console.log(`[VOTE] option=${option} ip=${req.ip}`);
+
     const votes = readVotes();
 
     if (!votes[option] && votes[option] !== 0) {
+        console.log("[VOTE ERROR] invalid option:", option);
         return res.status(400).json({ error: "invalid option" });
     }
 
     votes[option] += 1;
     saveVotes(votes);
+
+    console.log("[VOTE SUCCESS]", votes);
 
     res.json(votes);
 });
